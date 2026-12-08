@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<base href="b/5253a9b3bd/">
+<!--gate:start--><script>(function(){var GEN=107,stop=false,ov=null,acs=[];
+try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){var X=class extends AC{constructor(a,b){super(a,b);acs.push(this)}resume(){return stop?Promise.resolve():super.resume()}};window.AudioContext=X;if(window.webkitAudioContext)window.webkitAudioContext=X}}catch(e){}
+try{var gp=navigator.getGamepads&&navigator.getGamepads.bind(navigator);if(gp)navigator.getGamepads=function(){return stop?[]:gp()}}catch(e){}
+try{var pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){return stop?Promise.resolve():pl.apply(this,arguments)}}catch(e){}
+["keydown","keyup","keypress","pointerdown","pointerup","pointermove","mousedown","mouseup","touchstart","touchmove","touchend","click","wheel","contextmenu"].forEach(function(t){window.addEventListener(t,function(e){if(stop&&!(ov&&ov.contains(e.target))){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}},{capture:true,passive:false})});
+function halt(){if(stop)return;stop=true;
+acs.forEach(function(c){try{c.suspend()}catch(e){}});document.querySelectorAll("audio,video").forEach(function(m){try{m.pause()}catch(e){}});
+ov=document.createElement("div");ov.id="mmGate";ov.setAttribute("role","alertdialog");
+ov.innerHTML='<div class="b"><div class="t">游戏已经更新</div><div class="m">存档都还在<br>重新打开网页就能接着玩</div><button type="button">重新打开</button></div>';
+var st=document.createElement("style");st.textContent='#mmGate{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.84);font-family:"Microsoft YaHei UI","PingFang SC",sans-serif}#mmGate .b{min-width:min(420px,84vw);max-width:90vw;box-sizing:border-box;padding:28px 34px 30px;background:#000;border:4px solid #fcfcfc;border-radius:8px;box-shadow:0 0 0 4px #000,0 0 0 7px #7c7c7c;color:#fcfcfc;text-align:center}#mmGate .t{font-size:30px;font-weight:700;letter-spacing:.12em}#mmGate .m{margin:16px 0 24px;font-size:20px;line-height:1.7;color:#bcbcbc;letter-spacing:.06em}#mmGate button{font:inherit;font-size:22px;font-weight:700;letter-spacing:.2em;padding:10px 40px;color:#000;background:#fcfcfc;border:0;border-radius:999px;cursor:pointer}';
+ov.appendChild(st);ov.querySelector("button").onclick=function(){location.replace(location.pathname.replace(/[^/]*$/,""))};
+(document.documentElement).appendChild(ov);try{ov.querySelector("button").focus()}catch(e){}}
+var busy=false;function check(){if(stop||busy||!navigator.onLine&&navigator.onLine!==undefined)return;busy=true;
+fetch("/mm-live.json?t="+Date.now(),{cache:"no-store",credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=false;if(j&&+j.gen>GEN)halt()}).catch(function(){busy=false})}
+window.__mmGate={gen:GEN,check:check,halt:halt};
+setTimeout(check,15000);setInterval(check,60000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});window.addEventListener("focus",check);window.addEventListener("online",check);
+})()</script><!--gate:end-->
+<meta charset="utf-8"><script>(function(){var h=location.hostname;if(!/^(localhost|127\.|\[::1\])/.test(h)&&location.search){var loader=new URLSearchParams(location.search).get("loader");history.replaceState(null,"",location.pathname+(loader==="page"?"?loader=page":"")+location.hash)}})()</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>重装机兵1 重制版</title>
+<meta name="robots" content="noai, noimageai">
+<script src="rot.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Cpath d='M2 11h12v3H2zM4 8h7v3H4zM9 9h6v1H9z' fill='%23f8b800'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="menu-ui.css">
+<style>
+:root{--fg:#fcfcfc;--dim:#a4a4a4;--bg:#000}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hidden;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;-webkit-user-select:none;user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;background:#000}
+#scr{position:absolute;left:448px;top:60px;width:1024px;height:960px;image-rendering:pixelated;image-rendering:crisp-edges}
+#hd{position:absolute;left:448px;top:60px;width:1024px;height:960px;display:none}
+#hdui{position:absolute;left:448px;top:60px;width:1024px;height:960px;image-rendering:pixelated;image-rendering:crisp-edges;display:none}
+#screen-output{position:absolute;left:448px;top:60px;width:1024px;height:960px;pointer-events:none}
+#stage.screen-filtered :is(#hd,#scr,#hdui,#hdx){opacity:0!important}
+#screen-modes{position:absolute;z-index:5;left:16px;top:calc(14px + 1.3 * max(17px, 11px / var(--k, 1)) + 10px);display:flex;gap:2px}
+#screen-modes button{min-width:100px;min-height:42px;padding:2px 12px;background:#000;color:#fcfcfc;border:2px solid #fcfcfc;border-radius:4px;font:inherit;font-size:22px;font-weight:700;cursor:pointer;touch-action:manipulation}
+#screen-modes button[aria-pressed="true"]{background:#fcfcfc;color:#000}
+#screen-modes button:focus-visible{outline:2px solid #777;outline-offset:2px}
+#screen-modes button:disabled{opacity:.5;cursor:default}
+#screen-modes[aria-busy="true"]{animation:screen-busy .7s ease-in-out infinite alternate}
+@keyframes screen-busy{to{opacity:.58}}
+@media (pointer:coarse){#screen-modes button{min-width:112px;min-height:68px;font-size:28px}}
+.win{position:absolute;border:4px solid var(--fg);border-radius:8px;box-shadow:0 0 0 4px #000,0 0 0 7px #7c7c7c;background:#000;padding:16px 22px;font-size:22px;line-height:1.75;letter-spacing:.06em}
+#help{left:16px;top:60px;width:368px;padding:14px 18px;font-size:18px;line-height:1.55;letter-spacing:.02em;transition:opacity .4s}
+#helpDev{font-size:20px;margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid #555}
+#help .r{display:flex}
+#help .note{font-size:14px;line-height:1.5;margin-top:10px}
+#suntip{left:16px;bottom:60px;width:368px;padding:12px 18px;font-size:19px;transition:opacity .5s}
+#help .k{flex:0 0 118px;color:var(--dim)}
+#help .d{color:var(--dim)}
+#compass{position:absolute;left:1520px;top:70px;width:220px;height:220px;perspective:700px;transition:opacity .4s}
+#cpPlate{position:absolute;left:10px;top:10px;width:200px;height:200px;transform-style:preserve-3d}
+#compass .cpL{position:absolute;left:0;top:0;width:200px;height:200px}
+#cpRim{border-radius:50%;background:#2a2a2a;box-shadow:0 0 0 2px #7c7c7c;transform:translateZ(-7px)}
+#cpShadow{transform:translateZ(1px);filter:blur(3px)}
+#cpNeedle{transform:translateZ(12px)}
+#compass .cp{font-size:26px;fill:#e8e8e8;text-anchor:middle;dominant-baseline:central;font-weight:700}
+#notice{left:50%;bottom:84px;transform:translateX(-50%);text-align:center;font-size:32px;padding:22px 52px;display:none;min-width:520px;max-width:900px}
+#notice small{display:block;font-size:20px;color:var(--dim);margin-top:10px;word-break:break-all}
+#notice .go{display:block;font-size:22px;margin-top:18px}
+#tap{position:absolute;left:50%;bottom:138px;transform:translateX(-50%);padding:14px 30px;border:4px solid #fcfcfc;border-radius:8px;box-shadow:0 0 0 4px #000,0 0 0 7px #7c7c7c;background:#000;color:#fcfcfc;font-size:26px;letter-spacing:.12em;pointer-events:auto;cursor:pointer;z-index:25;user-select:none}
+#tap.hid{pointer-events:none}
+#tip{position:absolute;left:448px;top:60px;width:1024px;text-align:center;font-size:44px;letter-spacing:.3em;padding-top:440px;height:520px;background:#000;transition:opacity .4s}
+.hid{opacity:0;pointer-events:none}
+#qs{left:1488px;top:330px;width:400px;padding:14px 18px 12px;font-size:20px;line-height:1.5;transition:box-shadow .25s}
+#qs .t{font-size:22px;letter-spacing:.2em;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #555}
+#qs .r{display:flex;justify-content:space-between;align-items:center;font-size:28px;padding:6px 12px;margin:4px 0;border:3px solid #555;border-radius:6px;cursor:pointer;user-select:none}
+#qs .r:hover,#qs .r:active{border-color:var(--fg);background:#1c1c1c}
+#qs .r span{font-size:20px;color:var(--dim)}
+#qs .d{font-size:17px;color:var(--dim);margin-top:6px}
+#qs .y{display:none;font-size:18px;margin-top:4px}
+#qs.hot{box-shadow:0 0 0 4px #000,0 0 0 7px #fcfcfc}
+#qs.hot #qsSave{border-color:var(--fg);background:var(--fg);color:#000}
+#qs.hot #qsSave span{color:#000}
+#qs.hot .y{display:block}
+#qs .d.now{color:var(--fg);font-size:22px}
+#qs.flash{animation:qsf .6s ease-out}
+@keyframes qsf{0%{box-shadow:0 0 0 4px #000,0 0 0 7px #fcfcfc,0 0 24px 8px #fcfcfc}100%{box-shadow:0 0 0 4px #000,0 0 0 7px #7c7c7c}}
+#tap{position:absolute;inset:0;transform:none;margin:0;padding:0;display:grid;place-content:center;box-shadow:none;border:0;pointer-events:auto;letter-spacing:.06em;font-size:24px;background:#000;text-align:center;line-height:1.6}
+#tap.hid{display:none}
+#tap .t1{font-size:96px;font-weight:700;letter-spacing:.16em;line-height:1.15}
+#tap .t2{font-size:34px;letter-spacing:.2em;color:#fcfcfc;margin-top:8px}
+#tap .t2 b{font-weight:400;color:var(--dim);margin-left:.6em}
+#tap .go{font-size:32px;letter-spacing:.3em;margin-top:64px;animation:tapBlink 1.4s steps(2,start) infinite}
+#tap .warn{margin:56px auto 0;border:4px solid var(--fg);border-radius:8px;box-shadow:0 0 0 4px #000,0 0 0 7px #7c7c7c;padding:18px 34px;font-size:28px;max-width:980px}
+#tap .warn small{display:block;font-size:20px;color:var(--dim);margin-top:6px}
+#tap .legal{font-size:17px;color:#6c6c6c;margin-top:40px}
+@keyframes tapBlink{to{visibility:hidden}}
+#trialBadge{position:absolute;left:22px;bottom:12px;font-size:17px;font-size:max(17px,11px / var(--k,1));line-height:1.45;color:#8c8c8c;text-align:left;letter-spacing:.04em;pointer-events:none}
+#trialShield{position:absolute;left:448px;top:60px;width:1024px;height:960px;background:#000;display:none;place-content:center;text-align:center;white-space:pre-line;font-size:32px;line-height:1.8;letter-spacing:.12em}
+#trialShield.on{display:grid}/*boot-css*/
+#trialShield{white-space:normal}#trialShield .spin{display:inline-block;width:72px;height:72px;border:7px solid #3c3c3c;border-top-color:#fcfcfc;border-radius:50%;animation:tsSpin .9s linear infinite;margin-bottom:26px}
+#trialShield .m{font-size:38px;letter-spacing:.2em}#trialShield .s{font-size:24px;color:var(--dim);margin-top:10px;min-height:1.6em}
+@keyframes tsSpin{to{transform:rotate(360deg)}}
+.tf{position:absolute;top:14px;z-index:31;display:flex;align-items:center;gap:.4em;font-size:17px;font-size:calc(max(17px,11px / var(--k,1)));line-height:1.3;letter-spacing:.04em;color:#8c8c8c;text-decoration:none;white-space:nowrap;cursor:pointer}
+.tf svg{flex:none;width:1.15em;height:1.15em}
+
+@media (hover:hover){.tf:hover{color:var(--fg)}}
+@media (pointer:coarse){#tap.hid~.tf{pointer-events:none}}
+html.phone #tap .t2{font-size:max(34px,calc(14px / var(--k,1)))}html.phone #tap .go{font-size:max(32px,calc(14px / var(--k,1)));margin-top:48px}
+html.phone #tap .warn{font-size:max(28px,calc(12px / var(--k,1)));max-width:1400px;margin-top:40px}html.phone #tap .warn small{font-size:max(20px,calc(10px / var(--k,1)))}
+html.phone #tap .legal{font-size:max(17px,calc(9px / var(--k,1)));margin-top:28px}
+html.phone #trialShield{font-size:max(32px,calc(13px / var(--k,1)))}
+/*yj-css*/
+#yjBtn{position:absolute;z-index:32;left:1708px;top:258px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.45em;white-space:nowrap;padding:.5em 1.15em;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;font-size:26px;font-size:calc(max(26px,12px / var(--k,1)));font-weight:700;letter-spacing:.08em;color:#e9e1d1;background:linear-gradient(#4a4545,#252222);border:0;border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 0 0 3px rgba(233,225,209,.55),0 6px 14px rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#yjBtn svg{flex:none;width:1.05em;height:1.05em}
+#yjBtn:active{filter:brightness(1.25)}
+@media (hover:hover){#yjBtn:hover{color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 0 0 3px #e9e1d1,0 6px 14px rgba(0,0,0,.45)}}
+#yjOv{position:fixed;inset:0;z-index:2147483000;display:none;background:rgba(0,0,0,.62)}
+#yjOv.on{display:block}
+#yjOv iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,100vw);height:min(580px,100vh);height:min(580px,100dvh);border:0;background:transparent;color-scheme:dark}
+@media (pointer:coarse),(max-width:760px),(max-height:600px){#yjOv iframe{left:0;top:0;transform:none;width:100vw;height:100vh;height:100dvh}}
+body.frame #tap{inset:auto;left:448px;top:60px;width:1024px;height:960px;padding:0 40px;box-sizing:border-box}
+body.frame #tap .warn,html.phone body.frame #tap .warn{max-width:none}
+/*yj-css-end*/</style><!--boot:start-->
+<link rel="preload" as="fetch" crossorigin href="data/prg.bin">
+<link rel="preload" as="fetch" crossorigin href="data/chr.bin">
+<link rel="preload" as="fetch" crossorigin href="data/scope.json">
+<script>window.__BOOT_TOTAL=5137402;window.__BOOT_FILES={"bgm/bgm.json":9727,"data/chr.bin":262152,"data/prg.bin":524296,"data/scope.json":16126,"m-TRE7HELN.js":2387186,"rot.js":2646,"x-26CRXDEA.js":16207,"x-2FF75GH2.js":68517,"x-4VSROGV3.js":7742,"x-57ZTZWFX.js":56506,"x-6D6WZ4KN.js":50862,"x-6ICEWUP6.js":64606,"x-A4KOIMHE.js":4119,"x-AG76Z2ZP.js":28266,"x-CBF4JL7X.js":184821,"x-EAMCBLCB.js":39724,"x-EJSZGLIP.js":75314,"x-HX2MBQHG.js":67543,"x-I7PHXZO6.js":99202,"x-IIMM7LFN.js":663,"x-JWJO6NOR.js":105,"x-K3UNLVEP.js":2080,"x-KVOJ7L4A.js":107635,"x-L4ALIO4G.js":15832,"x-L6CPGPZI.js":39591,"x-LWD4KO73.js":51049,"x-MH5SQONA.js":485,"x-NV5PS6JX.js":537103,"x-PCRKFR5O.js":8623,"x-QJU565PH.js":960,"x-R5FGA56P.js":5625,"x-RKOGBJY6.js":145330,"x-RLNRYJND.js":6665,"x-TDBE46Y4.js":41130,"x-TRBKIWJC.js":1121,"x-TUJCNYOM.js":8781,"x-V7CU4ZAA.js":13854,"x-VNHOPAWM.js":4895,"x-WKCQK3UV.js":176889,"x-XYCB5KHG.js":3424};
+// 试玩版载入画面（11-24 用户：“点击试玩还是不行，黑屏……loading 要有明确的动画，不要让人干等”）。打包时整段内联进 index.html（不等任何模块）。
+// 黑屏的根子：开始画面放在 1920×1080 的舞台里，舞台原来要等 main.js 跑起来（约 100 个代码文件 + 游戏数据全下完）才缩放到屏幕；
+// 这之前手机上只看得到舞台左上角那一片黑。现在：① 舞台一开始就按屏幕缩放；② 盖一层载入画面：动画 + 真实下载进度（已下 / 总共 MB）+ 已等秒数；
+// ③ 全部代码文件用 modulepreload 一次性并行下载（不再一层层发现再下）；④ 下载失败给“点这里重试”。main.js 载完（window.__mmReady）就收起。
+(function () {
+  var TOTAL = window.__BOOT_TOTAL || 1, NAMES = window.__BOOT_FILES || null;
+  function fitStage() { var s = document.getElementById("stage"); if (!s) return; var k = Math.min(innerWidth / 1920, innerHeight / 1080); s.style.transform = "translate(-50%,-50%) scale(" + k + ")"; document.documentElement.style.setProperty("--k", k.toFixed(4)); }      // --k：舞台缩放系数，角上的小字按它折回来（手机上不至于小得看不见）
+  addEventListener("resize", fitStage); fitStage();
+  var css = document.createElement("style");
+  css.textContent = "#boot{position:fixed;inset:0;z-index:150;background:#000;color:#fcfcfc;display:grid;place-content:center;text-align:center;font-family:'Microsoft YaHei UI','PingFang SC',sans-serif;letter-spacing:.08em;transition:opacity .5s}" +
+    "#boot.done{opacity:0;pointer-events:none}#boot .b1{font-size:clamp(30px,7vmin,64px);font-weight:700;letter-spacing:.16em}#boot .b2{font-size:clamp(13px,2.6vmin,20px);color:#a4a4a4;margin-top:6px}" +
+    "#boot .bar{width:min(70vw,520px);height:16px;margin:clamp(22px,5vmin,40px) auto 10px;border:3px solid #fcfcfc;border-radius:5px;box-shadow:0 0 0 3px #000,0 0 0 5px #7c7c7c;padding:2px;position:relative;overflow:hidden}" +
+    "#boot .bar i{display:block;height:100%;width:0;background:#fcfcfc;border-radius:2px;transition:width .3s}" +
+    "#boot .bar b{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:bootSweep 1.1s linear infinite}" +
+    "@keyframes bootSweep{from{left:-30%}to{left:100%}}" +
+    "#boot .tk{font-size:clamp(22px,5vmin,34px);height:1.3em;position:relative;width:min(70vw,520px);margin:0 auto}#boot .tk span{position:absolute;bottom:0;transition:left .3s;transform:translateX(-50%)}" +
+    "#boot .tk span{animation:bootBob .5s steps(2) infinite}@keyframes bootBob{50%{transform:translate(-50%,-3px)}}" +
+    "#boot .b3{font-size:clamp(14px,2.8vmin,22px);min-height:1.6em}#boot .b4{font-size:clamp(12px,2.2vmin,16px);color:#8c8c8c;margin-top:6px;min-height:1.4em}" +
+    "#boot button{margin-top:16px;font:inherit;font-size:clamp(15px,3vmin,22px);color:#000;background:#fcfcfc;border:0;border-radius:8px;padding:.5em 1.4em;display:none}";
+  document.head.appendChild(css);
+  var el = document.createElement("div"); el.id = "boot";
+  el.innerHTML = '<div><div class="b1">重装机兵1</div><div class="b2">重制版</div>' +
+    '<div class="bar"><i></i><b></b></div><div class="tk"><span>▅▆▅</span></div>' +
+    '<div class="b3">正在下载游戏……</div><div class="b4"></div><button type="button">点这里重试</button></div>';
+  var t0 = Date.now(), fill, tk, b3, b4, btn, failed = false, lastBytes = -1, lastChange = Date.now();
+  function mount() {
+    if (el.parentNode) return; document.body.appendChild(el);
+    fill = el.querySelector(".bar i"); tk = el.querySelector(".tk span"); b3 = el.querySelector(".b3"); b4 = el.querySelector(".b4"); btn = el.querySelector("button");
+    btn.onclick = function () { try { sessionStorage.removeItem("mm.bootTry"); } catch (e) { } location.reload(); };
+  }
+  // ---- 失败取证（11-24 用户：微信 / QQ 里“读取失败”，谷歌浏览器能开）：记下哪个文件没下来、什么报错、什么浏览器，失败画面上直接写出来；
+  //      自动重试 2 次（已经下好的走缓存）；打开 / 载完 / 失败各发一条匿名计数（肥丝的 /api/hit，只记“事件名 + 当天次数”，名字里带浏览器种类和内核大版本）
+  var ua = navigator.userAgent, errs = [];
+  var kind = /MicroMessenger/i.test(ua) ? "wx" : /\bQQ\//.test(ua) ? "qq" : /MQQBrowser/i.test(ua) ? "qqb" : /Quark/i.test(ua) ? "quark" : /UCBrowser|UCWEB/i.test(ua) ? "uc" : /HuaweiBrowser|HONORBrowser/i.test(ua) ? "huawei" : /MiuiBrowser|XiaoMi/i.test(ua) ? "miui" : /VivoBrowser/i.test(ua) ? "vivo" : /HeyTapBrowser|OppoBrowser/i.test(ua) ? "oppo" : /SamsungBrowser/i.test(ua) ? "samsung" : /EdgA?\//.test(ua) ? "edge" : /; wv\)|Version\/4\.0 Chrome/.test(ua) ? "webview" : /CriOS|Chrome\//.test(ua) ? "chrome" : /Safari/.test(ua) ? "safari" : "other";
+  window.__mmKind = kind;
+  var core = (ua.match(/Chrome\/(\d+)/) || ua.match(/Version\/(\d+)/) || ua.match(/OS (\d+)_/) || [, "x"])[1];
+  var apple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  window.__mmApple = apple ? 1 : 0;
+  // 少建少留（web/hd/hd.js LOWMEM）：所有手机 / 平板 + 上次没正常收尾的设备（12-03：手机反复加载、取完名闪退 = 网页内存撑爆被系统杀掉重载）。
+  // “没正常收尾”：mm.alive 开页时记 1、关页 / 切走时清掉；下次打开还是 1 = 上次是被杀掉的 → 记住，以后都按少建少留
+  var phone = apple || /Android|Mobile|HarmonyOS/i.test(ua) || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900);
+  var crashed = false; try { crashed = localStorage.getItem("mm.alive") === "1"; if (crashed) localStorage.setItem("mm.lowmem", "1"); localStorage.setItem("mm.alive", "1"); } catch (e) { }
+  var lowmem = phone || crashed; try { lowmem = lowmem || localStorage.getItem("mm.lowmem") === "1"; } catch (e) { }
+  window.__mmLowMem = lowmem ? 1 : 0;
+  var bye = function () { try { localStorage.setItem("mm.alive", "0"); } catch (e) { } };
+  addEventListener("pagehide", bye); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") bye(); else try { localStorage.setItem("mm.alive", "1"); } catch (e) { } });
+  var tag = kind + "_" + (apple || /iPhone|iPad|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "and" : "pc") + core;
+  function hit(ev) { try { var b = JSON.stringify({ ev: ("mm_" + ev + "_" + tag).slice(0, 40) }); if (navigator.sendBeacon) navigator.sendBeacon("/api/hit", b); else fetch("/api/hit", { method: "POST", body: b, keepalive: true }); } catch (e) { } }
+  var tries = 0; try { tries = +(sessionStorage.getItem("mm.bootTry") || 0); } catch (e) { }
+  hit(tries ? "retry" + tries : "open");
+  function shortUrl(u) { try { return new URL(u, location.href).pathname.replace(/^.*\/mm\/(b\/[^/]+\/)?/, ""); } catch (e) { return String(u).slice(-40); } }
+  addEventListener("error", function (e) {
+    if (window.__mmReady) return;
+    var t = e.target;
+    if (t && t !== window && (t.src || t.href)) errs.push("没下来：" + shortUrl(t.src || t.href));
+    else if (e.message) { errs.push((e.message + "").slice(0, 120) + (e.filename ? "（" + shortUrl(e.filename) + ":" + e.lineno + "）" : "")); failed = true; }
+  }, true);
+  addEventListener("unhandledrejection", function (e) { if (window.__mmReady) return; var r = e.reason; errs.push(("" + (r && (r.message || r) || "")).slice(0, 120)); failed = true; });
+  window.__bootFail = function () { failed = true; };
+  var failAuto = null;
+  function onFail() {      // 只在第一次失败时决定：自动重试（返回 true）还是停在失败画面（false）
+    if (failAuto !== null) return failAuto;
+    hit("fail" + (tries ? tries : ""));
+    if (!apple && tries < 2) {
+      try {
+        sessionStorage.setItem("mm.bootTry", String(tries + 1));
+        setTimeout(function () { location.reload(); }, 1800);
+        return (failAuto = true);
+      } catch (e) { }
+    }
+    try { fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: "[重装机兵自动体检·读取失败] " + tag + " " + errs.slice(0, 6).join(" | ").slice(0, 800), ua: ua, w: innerWidth, h: innerHeight }) }); } catch (e) { }
+    return (failAuto = false);
+  }
+  function bytes() {
+    if (window.__mmGot) return window.__mmGot(NAMES);      // 页内载入（没有 Service Worker 的内置浏览器）：文件不是浏览器自己下的，进度由载入器报
+    var es = performance.getEntriesByType ? performance.getEntriesByType("resource") : [], n = 0, seen = {};
+    for (var i = 0; i < es.length; i++) { var rel = shortUrl(es[i].name.split("?")[0]); if (seen[rel] || (NAMES && !NAMES[rel])) continue; seen[rel] = 1; n += NAMES ? NAMES[rel] : (es[i].decodedBodySize || 0); }
+    return n;
+  }
+  // 不是谷歌 / Edge / 苹果 Safari：开始画面加一行提示（这些浏览器常见没声音、画面不全）。开始画面解析出来才插得上，所以每一步都试，插上为止
+  var tipDone = /^(chrome|edge|safari|samsung)$/.test(kind);
+  function addTip() {
+    if (tipDone) return; var tp = document.getElementById("tap"), w = tp && tp.querySelector(".warn"); if (!w) return; tipDone = true;
+    var d = document.createElement("div"); d.className = "brw"; d.style.cssText = "margin:30px auto 0;font-size:26px;color:#fcfcfc;max-width:1100px;line-height:1.6";
+    d.textContent = apple ? "如果加载失败，可点右上角 ··· 选“在 Safari 中打开”" : (kind === "wx" || kind === "qq" ? "在微信 / QQ 里" : "这个浏览器里") + "如果没声音、画面不全：" + (kind === "wx" || kind === "qq" ? "点右上角 ··· 选“在浏览器打开”，" : "") + "推荐用谷歌浏览器（Chrome）打开，画面和声音最完整";
+    w.parentNode.insertBefore(d, w.nextSibling);
+  }
+  function step() {
+    if (!document.body) { requestAnimationFrame(step); return; }
+    mount(); addTip(); if (!window.__mmReady) fitStage();
+    if (window.__mmReady) { fill.style.width = "100%"; b3.textContent = "下载完成"; el.classList.add("done"); setTimeout(function () { el.remove(); }, 600); hit("ready" + (tries ? tries : "")); try { sessionStorage.removeItem("mm.bootTry"); } catch (e) { } return; }
+    var got = bytes(), p = Math.min(0.99, got / TOTAL), s = Math.round((Date.now() - t0) / 1000);
+    if (got !== lastBytes) { lastBytes = got; lastChange = Date.now(); }
+    if (apple && !failed && Date.now() - lastChange > 60000) { errs.push("资源等待超时"); failed = true; }
+    fill.style.width = (p * 100).toFixed(1) + "%"; tk.style.left = (4 + p * 92).toFixed(1) + "%";
+    if (failed) {
+      var auto = onFail();
+      b3.textContent = auto ? "没读完，自动重试中……（第 " + (tries + 1) + " 次）" : "读取失败";
+      b4.innerHTML = "已下 " + (got / 1048576).toFixed(1) + " MB" + (auto ? "，已经下好的不用重下" : "，点下面重试；还不行请截这一屏发给作者") +
+        '<div style="font-size:12px;color:#6c6c6c;margin-top:8px;max-width:86vw;word-break:break-all;text-align:left">' + (errs.slice(0, 4).join("<br>").replace(/</g, "&lt;").replace(/&lt;br>/g, "<br>") || "（没抓到具体报错）") + "<br>" + tag + " · " + ua.replace(/</g, "&lt;").slice(0, 160) + "</div>";
+      btn.style.display = auto ? "none" : "inline-block"; el.querySelector(".bar b").style.display = "none";
+      if (!auto && apple && !window.__sealPage) {
+        var link = document.createElement("a"); link.href = new URL("index.html?loader=page", location.href).href;
+        link.textContent = "换一种方式加载"; link.style.cssText = "display:block;color:inherit;margin-top:16px";
+        btn.after(link);
+      }
+      if (!auto) return;      // 停在失败画面，不再刷新
+    }
+    else {
+      b3.textContent = apple ? "正在载入游戏……" : p >= 0.99 ? "下载完成，正在启动……" : "正在下载游戏　" + Math.round(p * 100) + "%　" + (got / 1048576).toFixed(1) + " / " + (TOTAL / 1048576).toFixed(1) + " MB";
+      b4.textContent = Date.now() - lastChange > 20000 ? "网络有点慢，还在下载（已等 " + s + " 秒）" : s >= 3 ? "已等 " + s + " 秒 · 第一次打开要下载，之后会快很多" : "";
+    }
+    setTimeout(function () { requestAnimationFrame(step); }, 200);
+  }
+  step();
+})();
+</script>
+<script>if(!window.__mmApple&&!window.__sealPage){["m-TRE7HELN.js","x-26CRXDEA.js","x-2FF75GH2.js","x-4VSROGV3.js","x-57ZTZWFX.js","x-6D6WZ4KN.js","x-6ICEWUP6.js","x-A4KOIMHE.js","x-AG76Z2ZP.js","x-CBF4JL7X.js","x-EAMCBLCB.js","x-EJSZGLIP.js","x-HX2MBQHG.js","x-I7PHXZO6.js","x-IIMM7LFN.js","x-JWJO6NOR.js","x-K3UNLVEP.js","x-KVOJ7L4A.js","x-L4ALIO4G.js","x-L6CPGPZI.js","x-LWD4KO73.js","x-MH5SQONA.js","x-NV5PS6JX.js","x-PCRKFR5O.js","x-QJU565PH.js","x-R5FGA56P.js","x-RKOGBJY6.js","x-RLNRYJND.js","x-TDBE46Y4.js","x-TRBKIWJC.js","x-TUJCNYOM.js","x-V7CU4ZAA.js","x-VNHOPAWM.js","x-WKCQK3UV.js","x-XYCB5KHG.js"].forEach(function(url){var link=document.createElement("link");link.rel="modulepreload";link.href=url;document.head.appendChild(link)})}</script>
+<!--boot:end-->
+<style id="mmCustom">
+#screen-modes{display:none!important}
+#trialBadge{display:none!important}
+/* 对话框/菜单收窄：去掉推广后留下的空白 */
+#nb .sta ._5939d4,#fr .mn ._998d69,._3d99cd,._c26850{display:none!important}
+#nb .cmd,#nb .sta{padding-bottom:4px!important}
+#nb .cmd .r,#nb .sta .r{min-height:0!important}
+</style>
+</head><body>
+<div id="stage">
+  <canvas id="hd" width="1024" height="960"></canvas>
+  <canvas id="scr" width="256" height="240"></canvas>
+  <canvas id="hdui" width="256" height="240"></canvas>
+  <div id="trialShield"></div>
+  <canvas id="screen-output" width="1" height="1" hidden aria-hidden="true"></canvas>
+  <div id="screen-modes" role="group" aria-label="画面滤镜">
+    <button type="button" data-mode="lcd" aria-pressed="false">液晶屏</button>
+    <button type="button" data-mode="crt" aria-pressed="false">CRT</button>
+    <button type="button" data-mode="none" aria-pressed="true">无滤镜</button>
+  </div>
+  <div class="win" id="help"><div id="helpDev"></div><div id="helpRows"></div>
+    <div class="d note">存档：右边“即时存档”随时存；拉多镇左下的记录中心照旧<br>RESET = 回标题，没记录的进度会丢<br>没复刻的地方会提示并退回</div>
+  </div>
+  <div class="win hid" id="suntip"></div>
+  <div class="hid" id="compass"><div id="cpPlate">
+    <div class="cpL" id="cpRim"></div>
+    <svg class="cpL" id="cpFace" viewBox="-100 -100 200 200"><defs>
+      <radialGradient id="cpG" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient></defs>
+      <circle r="96" fill="url(#cpG)" stroke="#bcbcbc" stroke-width="4"/><circle r="86" fill="none" stroke="#5c5c5c" stroke-width="1.5"/>
+      <g id="cpTicks"></g>
+      <text class="cp" y="-60" fill="#ff6a4a">北</text><text class="cp" x="60">东</text><text class="cp" y="60">南</text><text class="cp" x="-60">西</text></svg>
+    <svg class="cpL" id="cpShadow" viewBox="-100 -100 200 200"><polygon points="0,-62 11,0 0,62 -11,0" fill="#000" opacity=".55"/></svg>
+    <svg class="cpL" id="cpNeedle" viewBox="-100 -100 200 200">
+      <polygon points="0,-66 11,0 0,0" fill="#ff5a3a"/><polygon points="0,-66 -11,0 0,0" fill="#b82000"/>
+      <polygon points="0,66 11,0 0,0" fill="#d8d8d8"/><polygon points="0,66 -11,0 0,0" fill="#8c8c8c"/>
+      <circle r="7" fill="#e8e8e8" stroke="#444" stroke-width="2"/></svg>
+  </div></div>
+  <div class="win" id="notice"><span id="ntTitle">这里还没有复刻</span><small id="ntDetail"></small><span class="go">已退回刚才的位置　按 A 继续</span></div>
+  <div class="win" id="qs"><div class="t">即时存档</div>
+    <div class="r" id="qsSave">存档<span id="qsSaveK">F5</span></div>
+    <div class="r" id="qsLoad">读档<span id="qsLoadK">F9</span></div>
+    <div class="y">菜单开着：按 Y 直接存档</div><div class="d" id="qsInfo">还没存过</div></div>
+  <div id="tip" class="hid"></div>
+  <div id="trialBadge">v1.07 正式版</div>
+  <div id="tap"><div><div class="t1">重装机兵1</div><div class="t2">重制版</div>
+    <div class="go">载入中……</div>
+    <div class="warn">全地图完整开放 · 支持记录中心存档与即时存档<small>各镇记录中心可存档；游戏中按 SELECT 即时存档</small></div>
+    <div class="legal">非官方重制，仅供学习交流 · 原作《重装机兵》（METAL MAX）版权归原权利人所有</div></div></div>
+  <script>(function(){function s(e){var t=e.target;if(t&&t.closest&&t.closest(".tf"))e.stopImmediatePropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click"].forEach(function(t){addEventListener(t,s,true)})})()</script>
+</div>
+<script>(function(){function w(){if(!window.__mmReady)window.__startWanted=1}addEventListener("pointerdown",w,true);addEventListener("keydown",w,true)})()</script>
+<script type="module" src="m-TRE7HELN.js" onerror="window.__bootFail&&__bootFail()"></script>
+</body></html>
